@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Admin Settings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body settings-body dark-theme">
+    <script>
+        (function () {
+            var storedTheme = localStorage.getItem("theme");
+            var theme = storedTheme === "light" || storedTheme === "dark" ? storedTheme : "dark";
+            document.body.classList.remove("light-theme", "dark-theme");
+            document.body.classList.add(theme + "-theme");
+            document.documentElement.style.colorScheme = theme;
+        }());
+    </script>
+    <div class="dashboard-layout">
+        <aside class="sidebar" id="appSidebar">
+            <div class="sidebar-glow" aria-hidden="true"></div>
+            <div class="sidebar-brand">
+                <div class="brand-mark" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <div>
+                    <p class="sidebar-kicker">Fitness Control</p>
+                    <h1 class="sidebar-title">Gym Admin</h1>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Settings navigation">
+                <a href="dashboard.html" class="nav-item">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <path d="M3 13h8V3H3v10Zm0 8h8v-6H3v6Zm10 0h8V11h-8v10Zm0-18v6h8V3h-8Z"/>
+                        </svg>
+                    </span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="clients.html" class="nav-item">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <path d="M16 11c1.66 0 2.99-1.57 2.99-3.5S17.66 4 16 4s-3 1.57-3 3.5 1.34 3.5 3 3.5Zm-8 0c1.66 0 2.99-1.57 2.99-3.5S9.66 4 8 4 5 5.57 5 7.5 6.34 11 8 11Zm0 2c-2.33 0-7 1.17-7 3.5V20h14v-3.5C15 14.17 10.33 13 8 13Zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V20h6v-3.5c0-2.33-4.67-3.5-7-3.5Z"/>
+                        </svg>
+                    </span>
+                    <span>Clients</span>
+                </a>
+                <a href="payments.html" class="nav-item">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <path d="M21 7H3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Zm0 8H3V9h18v6ZM7 14h4v-2H7v2Z"/>
+                        </svg>
+                    </span>
+                    <span>Payments</span>
+                </a>
+                <a href="settings.html" class="nav-item is-active">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <path d="M19.14 12.94a7.43 7.43 0 0 0 .05-.94 7.43 7.43 0 0 0-.05-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.28 7.28 0 0 0-1.63-.94l-.36-2.54a.49.49 0 0 0-.5-.42h-3.84a.49.49 0 0 0-.5.42l-.36 2.54c-.58.23-1.12.54-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58a7.43 7.43 0 0 0-.05.94c0 .32.02.63.05.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .6.22l2.39-.96c.5.4 1.05.72 1.63.94l.36 2.54a.49.49 0 0 0 .5.42h3.84a.49.49 0 0 0 .5-.42l.36-2.54c.58-.23 1.12-.54 1.63-.94l2.39.96a.5.5 0 0 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58ZM12 15.5A3.5 3.5 0 1 1 12 8a3.5 3.5 0 0 1 0 7.5Z"/>
+                        </svg>
+                    </span>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-foot">
+                <p class="sidebar-foot-label">Configuration</p>
+                <div class="sidebar-foot-card">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <div>
+                        <strong>Preferences Synced</strong>
+                        <p>Brand, pricing, and admin options stored locally</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="dashboard-main">
+            <header class="topbar">
+                <button id="mobileMenuButton" class="mobile-menu-button" type="button" aria-label="Open navigation menu" aria-controls="appSidebar" aria-expanded="false">
+                    <span aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <path d="M4 7h16v2H4V7Zm0 8h16v2H4v-2Zm0-4h16v2H4v-2Z"/>
+                        </svg>
+                    </span>
+                    <span>Menu</span>
+                </button>
+                <div class="topbar-copy">
+                    <p class="eyebrow">Configuration Center</p>
+                    <h2 class="dashboard-heading">Settings</h2>
+                </div>
+                <button id="logoutButton" class="logout-button" type="button">
+                    <span class="button-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <path d="M10.09 15.59 11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59ZM19 3H5a2 2 0 0 0-2 2v4h2V5h14v14H5v-4H3v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z"/>
+                        </svg>
+                    </span>
+                    <span>Logout</span>
+                </button>
+            </header>
+
+            <section class="dashboard-hero">
+                <div class="hero-copy">
+                    <p class="hero-label">Platform Preferences</p>
+                    <h3>Configure branding, pricing, and interface preferences.</h3>
+                    <p class="hero-text">Manage operational defaults for your gym from one settings hub designed like a SaaS control panel.</p>
+                </div>
+            </section>
+
+            <form id="settingsForm" class="settings-grid" novalidate>
+                <section class="settings-card">
+                    <div class="section-head">
+                        <div>
+                            <p class="section-kicker">Gym Info</p>
+                            <h3 class="section-title">Business Profile</h3>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="gymName">Gym Name</label>
+                            <input id="gymName" name="gymName" type="text" placeholder="ForgeFit Performance Club">
+                        </div>
+                        <div class="input-group">
+                            <label for="ownerName">Owner Name</label>
+                            <input id="ownerName" name="ownerName" type="text" placeholder="Jordan Reed">
+                        </div>
+                        <div class="input-group">
+                            <label for="contactNumber">Contact Number</label>
+                            <input id="contactNumber" name="contactNumber" type="tel" placeholder="+91 98765 43210">
+                        </div>
+                        <div class="input-group form-grid-full">
+                            <label for="gymAddress">Address</label>
+                            <input id="gymAddress" name="gymAddress" type="text" placeholder="123 Fitness Avenue, Downtown">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="settings-card">
+                    <div class="section-head">
+                        <div>
+                            <p class="section-kicker">Pricing Settings</p>
+                            <h3 class="section-title">Billing Defaults</h3>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="defaultMonthlyFee">Default Monthly Fee</label>
+                            <input id="defaultMonthlyFee" name="defaultMonthlyFee" type="number" min="0" step="1" placeholder="95">
+                        </div>
+                        <div class="input-group">
+                            <label for="trainerFee">Trainer Fee</label>
+                            <input id="trainerFee" name="trainerFee" type="number" min="0" step="1" placeholder="35">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="settings-card">
+                    <div class="section-head">
+                        <div>
+                            <p class="section-kicker">App Preferences</p>
+                            <h3 class="section-title">Experience</h3>
+                        </div>
+                    </div>
+                    <div class="settings-stack">
+                        <label class="preference-toggle" for="themeToggle">
+                            <div>
+                                <span class="preference-label">Theme Mode</span>
+                                <p class="preference-copy">Switch between dark and light interface styles.</p>
+                            </div>
+                            <div class="toggle-control">
+                                <span class="toggle-text" id="themeToggleLabel">Dark Mode</span>
+                                <span class="toggle-switch">
+                                    <input id="themeToggle" name="themeToggle" type="checkbox" role="switch" aria-label="Toggle theme mode">
+                                    <span class="toggle-slider" aria-hidden="true"></span>
+                                </span>
+                            </div>
+                        </label>
+
+                        <div class="input-group">
+                            <label for="currencySelect">Currency</label>
+                            <select id="currencySelect" name="currencySelect" class="payment-select">
+                                <option value="USD">$ USD</option>
+                                <option value="INR">₹ INR</option>
+                                <option value="EUR">€ EUR</option>
+                                <option value="GBP">£ GBP</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="settings-actions">
+                    <p id="settingsMessage" class="settings-message" aria-live="polite"></p>
+                    <button class="add-client-button" type="submit">Save Settings</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <button id="sidebarBackdrop" class="sidebar-backdrop" type="button" aria-label="Close navigation menu"></button>
+
+    <script src="script.js"></script>
+</body>
+</html>

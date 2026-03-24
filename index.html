@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ForgeFit Admin Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <script>
+        (function () {
+            var storedTheme = localStorage.getItem("theme");
+            var theme = storedTheme === "light" || storedTheme === "dark" ? storedTheme : "dark";
+            document.body.classList.remove("light-theme", "dark-theme");
+            document.body.classList.add(theme + "-theme");
+            document.documentElement.style.colorScheme = theme;
+        }());
+    </script>
+    <main class="page-shell">
+        <section class="login-card" aria-labelledby="login-title">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="login-badge">ForgeFit OS</div>
+            <div class="login-brand-row">
+                <div class="brand-mark" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <div class="brand-copy">
+                    <p class="eyebrow">Gym Management Portal</p>
+                    <h1 id="login-title">Admin Access</h1>
+                </div>
+            </div>
+
+            <p class="subtitle">Sign in to manage memberships, schedules, trainers, and facility operations.</p>
+
+            <form id="loginForm" class="login-form" novalidate>
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        placeholder="admin@forgefit.com"
+                        autocomplete="email"
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <div class="password-wrap">
+                        <input
+                            id="password"
+                            name="password"
+                            type="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                        >
+                        <button
+                            type="button"
+                            id="togglePassword"
+                            class="toggle-password"
+                            aria-label="Show password"
+                            aria-pressed="false"
+                        >
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <p id="errorMessage" class="error-message" role="alert" aria-live="polite"></p>
+                <p id="statusMessage" class="status-message" aria-live="polite"></p>
+
+                <button type="submit" id="loginButton" class="login-button">
+                    <span class="button-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <path d="M10 17l5-5-5-5v10Zm-7 3V4h2v16H3Zm4 0v-2h14V6H7V4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7Z"/>
+                        </svg>
+                    </span>
+                    <span class="button-text">Log In</span>
+                    <span class="button-loader" aria-hidden="true"></span>
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

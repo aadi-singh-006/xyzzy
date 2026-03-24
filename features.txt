@@ -1,0 +1,4 @@
+add/delete clint anytime
+search by name/paid/pending
+payment history of individual client
+export client data
