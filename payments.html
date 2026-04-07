@@ -11,15 +11,6 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body class="dashboard-body payments-body dark-theme">
-    <script>
-        (function () {
-            var storedTheme = localStorage.getItem("theme");
-            var theme = storedTheme === "light" || storedTheme === "dark" ? storedTheme : "dark";
-            document.body.classList.remove("light-theme", "dark-theme");
-            document.body.classList.add(theme + "-theme");
-            document.documentElement.style.colorScheme = theme;
-        }());
-    </script>
     <div class="dashboard-layout">
         <aside class="sidebar" id="appSidebar">
             <div class="sidebar-glow" aria-hidden="true"></div>
@@ -84,13 +75,9 @@
 
         <div class="dashboard-main">
             <header class="topbar">
-                <button id="mobileMenuButton" class="mobile-menu-button" type="button" aria-label="Open navigation menu" aria-controls="appSidebar" aria-expanded="false">
-                    <span aria-hidden="true">
-                        <svg viewBox="0 0 24 24" focusable="false">
-                            <path d="M4 7h16v2H4V7Zm0 8h16v2H4v-2Zm0-4h16v2H4v-2Z"/>
-                        </svg>
-                    </span>
-                    <span>Menu</span>
+                <button id="mobileMenuButton" class="mobile-menu-button" type="button" aria-label="Expand navigation menu" aria-controls="appSidebar" aria-expanded="false">
+                    <span class="mobile-menu-icon" aria-hidden="true">☰</span>
+                    <span class="mobile-menu-text">Menu</span>
                 </button>
                 <div class="topbar-copy">
                     <p class="eyebrow">Billing Center</p>
@@ -145,17 +132,17 @@
                                 <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm1 15h-2v-2h2Zm0-4h-2V7h2Z"/>
                             </svg>
                         </div>
-                        <p class="stat-label">Pending Payments</p>
+                        <p class="stat-label">Due Payments</p>
                     </div>
                     <strong id="paymentsPendingCount" class="stat-value">0</strong>
-                    <span class="stat-meta">Includes pending and overdue payment records</span>
+                    <span class="stat-meta">Includes all unpaid member dues</span>
                 </article>
 
                 <article class="chart-card payments-chart-card">
                     <div class="chart-head">
                         <div>
                             <p class="section-kicker">Collection Split</p>
-                            <h3 class="section-title">Paid vs Pending</h3>
+                            <h3 class="section-title">Paid vs Due</h3>
                         </div>
                     </div>
                     <div class="chart-canvas-wrap chart-canvas-wrap-donut">
@@ -176,8 +163,7 @@
                     <div class="filter-group" role="group" aria-label="Payment filters">
                         <button class="filter-button is-active" type="button" data-payment-filter="all">All</button>
                         <button class="filter-button" type="button" data-payment-filter="Paid">Paid</button>
-                        <button class="filter-button" type="button" data-payment-filter="Pending">Pending</button>
-                        <button class="filter-button" type="button" data-payment-filter="Overdue">Overdue</button>
+                        <button class="filter-button" type="button" data-payment-filter="Due">Due</button>
                     </div>
                 </div>
 
@@ -198,6 +184,16 @@
                 </div>
 
                 <div id="paymentsCardList" class="payments-card-list"></div>
+            </section>
+
+            <section class="clients-panel transaction-panel" aria-labelledby="transactions-title">
+                <div class="section-head">
+                    <div>
+                        <p class="section-kicker">UPI Style Feed</p>
+                        <h3 id="transactions-title" class="section-title">Transaction History</h3>
+                    </div>
+                </div>
+                <div id="paymentsTransactionFeed" class="transaction-feed"></div>
             </section>
         </div>
     </div>
@@ -224,7 +220,7 @@
 
                     <div class="input-group">
                         <label for="paymentRecordAmount">Amount</label>
-                        <input id="paymentRecordAmount" name="paymentRecordAmount" type="number" min="1" step="1" placeholder="95">
+                        <input id="paymentRecordAmount" name="paymentRecordAmount" type="number" min="1" step="1" placeholder="1500">
                     </div>
 
                     <div class="input-group">
@@ -235,8 +231,8 @@
                     <div class="input-group form-grid-full">
                         <label for="paymentRecordStatus">Status</label>
                         <select id="paymentRecordStatus" name="paymentRecordStatus" class="payment-select">
-                            <option value="Pending">Pending</option>
-                            <option value="Paid">Paid</option>
+                            <option value="due">Due</option>
+                            <option value="paid">Paid</option>
                         </select>
                     </div>
                 </div>
@@ -251,6 +247,7 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="script.js"></script>
 </body>
 </html>

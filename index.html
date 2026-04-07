@@ -10,15 +10,6 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="dark-theme">
-    <script>
-        (function () {
-            var storedTheme = localStorage.getItem("theme");
-            var theme = storedTheme === "light" || storedTheme === "dark" ? storedTheme : "dark";
-            document.body.classList.remove("light-theme", "dark-theme");
-            document.body.classList.add(theme + "-theme");
-            document.documentElement.style.colorScheme = theme;
-        }());
-    </script>
     <main class="page-shell">
         <section class="login-card" aria-labelledby="login-title">
             <div class="card-glow" aria-hidden="true"></div>
@@ -35,7 +26,7 @@
                 </div>
             </div>
 
-            <p class="subtitle">Sign in to manage memberships, schedules, trainers, and facility operations.</p>
+            <p class="subtitle" id="loginSubtitle">Sign in to manage memberships, schedules, trainers, and facility operations.</p>
 
             <form id="loginForm" class="login-form" novalidate>
                 <div class="input-group">
@@ -71,6 +62,14 @@
                     </div>
                 </div>
 
+                <div class="auth-actions">
+                    <a href="#" id="forgotPasswordLink" class="auth-link">Forgot Password?</a>
+                    <p class="auth-switch-text">
+                        <span id="authModePrompt">Need access?</span>
+                        <a href="#" id="authModeToggle" class="auth-link">Create Account</a>
+                    </p>
+                </div>
+
                 <p id="errorMessage" class="error-message" role="alert" aria-live="polite"></p>
                 <p id="statusMessage" class="status-message" aria-live="polite"></p>
 
@@ -87,6 +86,8 @@
         </section>
     </main>
 
-    <script src="script.js"></script>
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script type="module" src="script.js"></script>
 </body>
 </html>

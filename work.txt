@@ -1,11 +1,20 @@
-add date option which save date in which date client come and from evey 30 days his monthly subsription update.
+1. add date option which save date in which date client come and from evey 30 days his monthly subsription update.
 
-save payment history with date and client details and show a download button export this data to downlaod in device and show a popup every week to downlaod data.
+2. save payment history with date and client details and show a download button export this data to downlaod in device and show a popup every week to downlaod data.
 
-when i click on paid or pending then their corressponding monthly fees increase and decrease acc. to input.
+3. when i click on paid or pending then their corressponding monthly fees increase and decrease acc. to input.
 
-add a button to increase and decrease in fees by entering vallue or we can say add subsription for 3 or more months.
+4. add a button to increase and decrease in fees by entering vallue or we can say add subsription for 3 or more months.
 
-add a button pause member subsription says member is not coming or left the gym.
+1. add a button pause member subsription says member is not coming or left the gym.
 
-make history tab just like upi apps history shows all transaction.
+
+2. make history tab just like upi apps history shows all transaction make this feature in payment section.
+
+3. make a system to change admin login details and password make this feature in setting section
+
+
+Make a default password, from which I can access my website if I forgot my password or admin ID or make a forget ID password option
+
+
+check monthly subsription or over due is working or not

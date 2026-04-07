@@ -10,15 +10,6 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="dashboard-body settings-body dark-theme">
-    <script>
-        (function () {
-            var storedTheme = localStorage.getItem("theme");
-            var theme = storedTheme === "light" || storedTheme === "dark" ? storedTheme : "dark";
-            document.body.classList.remove("light-theme", "dark-theme");
-            document.body.classList.add(theme + "-theme");
-            document.documentElement.style.colorScheme = theme;
-        }());
-    </script>
     <div class="dashboard-layout">
         <aside class="sidebar" id="appSidebar">
             <div class="sidebar-glow" aria-hidden="true"></div>
@@ -75,7 +66,7 @@
                     <span class="status-dot" aria-hidden="true"></span>
                     <div>
                         <strong>Preferences Synced</strong>
-                        <p>Brand, pricing, and admin options stored locally</p>
+                        <p>Brand, pricing, and admin options synced with Firestore</p>
                     </div>
                 </div>
             </div>
@@ -83,13 +74,9 @@
 
         <div class="dashboard-main">
             <header class="topbar">
-                <button id="mobileMenuButton" class="mobile-menu-button" type="button" aria-label="Open navigation menu" aria-controls="appSidebar" aria-expanded="false">
-                    <span aria-hidden="true">
-                        <svg viewBox="0 0 24 24" focusable="false">
-                            <path d="M4 7h16v2H4V7Zm0 8h16v2H4v-2Zm0-4h16v2H4v-2Z"/>
-                        </svg>
-                    </span>
-                    <span>Menu</span>
+                <button id="mobileMenuButton" class="mobile-menu-button" type="button" aria-label="Expand navigation menu" aria-controls="appSidebar" aria-expanded="false">
+                    <span class="mobile-menu-icon" aria-hidden="true">☰</span>
+                    <span class="mobile-menu-text">Menu</span>
                 </button>
                 <div class="topbar-copy">
                     <p class="eyebrow">Configuration Center</p>
@@ -151,7 +138,7 @@
                     <div class="form-grid">
                         <div class="input-group">
                             <label for="defaultMonthlyFee">Default Monthly Fee</label>
-                            <input id="defaultMonthlyFee" name="defaultMonthlyFee" type="number" min="0" step="1" placeholder="95">
+                            <input id="defaultMonthlyFee" name="defaultMonthlyFee" type="number" min="0" step="1" placeholder="1500">
                         </div>
                         <div class="input-group">
                             <label for="trainerFee">Trainer Fee</label>
@@ -194,6 +181,33 @@
                     </div>
                 </section>
 
+                <section class="settings-card">
+                    <div class="section-head">
+                        <div>
+                            <p class="section-kicker">Admin Access</p>
+                            <h3 class="section-title">Login Credentials</h3>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="adminEmail">Admin Email</label>
+                            <input id="adminEmail" name="adminEmail" type="email" placeholder="admin@forgefit.com">
+                        </div>
+                        <div class="input-group">
+                            <label for="currentAdminPassword">Current Password</label>
+                            <input id="currentAdminPassword" name="currentAdminPassword" type="password" placeholder="Enter current password">
+                        </div>
+                        <div class="input-group">
+                            <label for="newAdminPassword">New Password</label>
+                            <input id="newAdminPassword" name="newAdminPassword" type="password" placeholder="Enter new password">
+                        </div>
+                        <div class="input-group">
+                            <label for="confirmAdminPassword">Confirm New Password</label>
+                            <input id="confirmAdminPassword" name="confirmAdminPassword" type="password" placeholder="Confirm new password">
+                        </div>
+                    </div>
+                </section>
+
                 <div class="settings-actions">
                     <p id="settingsMessage" class="settings-message" aria-live="polite"></p>
                     <button class="add-client-button" type="submit">Save Settings</button>
@@ -203,6 +217,7 @@
     </div>
     <button id="sidebarBackdrop" class="sidebar-backdrop" type="button" aria-label="Close navigation menu"></button>
 
-    <script src="script.js"></script>
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="script.js"></script>
 </body>
 </html>

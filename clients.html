@@ -10,15 +10,6 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="dashboard-body clients-body dark-theme">
-    <script>
-        (function () {
-            var storedTheme = localStorage.getItem("theme");
-            var theme = storedTheme === "light" || storedTheme === "dark" ? storedTheme : "dark";
-            document.body.classList.remove("light-theme", "dark-theme");
-            document.body.classList.add(theme + "-theme");
-            document.documentElement.style.colorScheme = theme;
-        }());
-    </script>
     <div class="dashboard-layout">
         <aside class="sidebar" id="appSidebar">
             <div class="sidebar-glow" aria-hidden="true"></div>
@@ -75,7 +66,7 @@
                     <span class="status-dot" aria-hidden="true"></span>
                     <div>
                         <strong>Live Sync Enabled</strong>
-                        <p>Client data secured locally</p>
+                        <p>Client data synced with Firestore</p>
                     </div>
                 </div>
             </div>
@@ -83,7 +74,7 @@
 
         <div class="dashboard-main">
             <header class="topbar">
-                <button id="mobileMenuButton" class="mobile-menu-button" type="button" aria-label="Open navigation menu" aria-controls="appSidebar" aria-expanded="false">
+                <button id="menuBtn" class="mobile-menu-button" type="button" aria-label="Open navigation menu" aria-controls="appSidebar" aria-expanded="false">
                     <span aria-hidden="true">
                         <svg viewBox="0 0 24 24" focusable="false">
                             <path d="M4 7h16v2H4V7Zm0 8h16v2H4v-2Zm0-4h16v2H4v-2Z"/>
@@ -151,10 +142,12 @@
 
                     <div class="filter-group" role="group" aria-label="Client payment filters">
                         <button class="filter-button is-active" type="button" data-filter="all">All Clients</button>
-                        <button class="filter-button" type="button" data-filter="Paid">Paid</button>
-                        <button class="filter-button" type="button" data-filter="Pending">Pending</button>
+                        <button class="filter-button" type="button" data-filter="paid">Paid</button>
+                        <button class="filter-button" type="button" data-filter="due">Due</button>
                     </div>
                 </div>
+
+                <div id="membersFetchState" class="data-state" aria-live="polite"></div>
 
                 <div class="clients-table-wrap">
                     <table class="clients-table">
@@ -176,7 +169,7 @@
             </section>
         </div>
     </div>
-    <button id="sidebarBackdrop" class="sidebar-backdrop" type="button" aria-label="Close navigation menu"></button>
+    <div id="overlay" aria-hidden="true"></div>
 
     <div id="clientModal" class="modal-overlay" aria-hidden="true">
         <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="client-modal-title">
@@ -193,11 +186,13 @@
                     <div class="input-group">
                         <label for="clientName">Name</label>
                         <input id="clientName" name="clientName" type="text" placeholder="Enter client name">
+                        <p id="clientNameError" class="field-error" aria-live="polite"></p>
                     </div>
 
                     <div class="input-group">
                         <label for="clientPhone">Phone</label>
-                        <input id="clientPhone" name="clientPhone" type="tel" placeholder="+1 (555) 123-4567">
+                        <input id="clientPhone" name="clientPhone" type="tel" placeholder="0123456789">
+                        <p id="clientPhoneError" class="field-error" aria-live="polite"></p>
                     </div>
 
                     <div class="input-group">
@@ -207,7 +202,23 @@
 
                     <div class="input-group">
                         <label for="clientFee">Monthly Fee</label>
-                        <input id="clientFee" name="clientFee" type="number" min="1" step="1" placeholder="95">
+                        <input id="clientFee" name="clientFee" type="number" min="1" step="1" placeholder="1500">
+                        <p id="clientFeeError" class="field-error" aria-live="polite"></p>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="clientPlanDuration">Plan Duration (Days)</label>
+                        <input id="clientPlanDuration" name="clientPlanDuration" type="number" min="1" step="1" value="30" placeholder="30">
+                    </div>
+
+                    <div class="input-group form-grid-full">
+                        <label for="clientJoinDate">Start Date</label>
+                        <input id="clientJoinDate" name="clientJoinDate" type="date">
+                    </div>
+
+                    <div class="input-group form-grid-full">
+                        <label for="profileImage">Profile Image</label>
+                        <input id="profileImage" name="profileImage" type="file" accept="image/*">
                     </div>
                 </div>
 
@@ -228,7 +239,10 @@
                     <p class="section-kicker">Payment Records</p>
                     <h3 id="payment-history-title" class="section-title">Client Payment History</h3>
                 </div>
-                <button id="closePaymentHistoryModal" class="modal-close" type="button" aria-label="Close payment history">Close</button>
+                <div class="modal-head-actions">
+                    <button id="exportPaymentHistoryButton" class="action-button secondary-action" type="button">Download History</button>
+                    <button id="closePaymentHistoryModal" class="modal-close" type="button" aria-label="Close payment history">Close</button>
+                </div>
             </div>
 
             <div class="payment-history-layout">
@@ -241,7 +255,12 @@
 
                         <div class="input-group">
                             <label for="paymentAmount">Amount</label>
-                            <input id="paymentAmount" name="paymentAmount" type="number" min="1" step="1" placeholder="95">
+                            <input id="paymentAmount" name="paymentAmount" type="number" min="1" step="1" placeholder="1000">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="paymentMonths">Months</label>
+                            <input id="paymentMonths" name="paymentMonths" type="number" min="1" step="1" value="1">
                         </div>
 
                         <div class="input-group form-grid-full">
@@ -263,6 +282,7 @@
                 <div class="payment-history-panel">
                     <div class="payment-history-head">
                         <h4 id="paymentHistoryClientName" class="payment-history-client">Client</h4>
+                        <div id="paymentHistorySummary" class="payment-history-summary"></div>
                     </div>
                     <div id="paymentHistoryList" class="payment-history-list"></div>
                 </div>
@@ -270,6 +290,7 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="script.js"></script>
 </body>
 </html>
